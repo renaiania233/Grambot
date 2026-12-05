@@ -597,7 +597,7 @@ def MAIN_TELEGRAM_RESPONDER():
                     ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ ALL CURRENT ACTIVE SERVICES ARE CURRENTLY RELUNCHED SUCCESSFULLY ! ")
                 elif "/set_remainder" in  msg:
                     try:
-                        _timing=str(msg.split()[-1])
+                        _timing=str(msg.split()[1])
 
                         if REMAINDER=={"time":None}:
                             uri_=("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ REMAINDER ACTIVATED SUCCESSFULLY \n🕒 WILL BE ALERTED EACH ({}) Min .".format(_timing))
