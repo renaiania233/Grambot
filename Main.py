@@ -598,7 +598,10 @@ def MAIN_TELEGRAM_RESPONDER():
                 elif "/set_remainder" in  msg:
                     try:
                         _timing=str(msg.split()[1])
-
+                        try:
+                            float(_timing)
+                        except ValueError :
+                            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n❌ INVALID TIMING FOR THE REMAINDER! /nExpected numbers but recived text !")
                         if REMAINDER=={"time":None}:
                             uri_=("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ REMAINDER ACTIVATED SUCCESSFULLY \n🕒 WILL BE ALERTED EACH ({}) Min .".format(_timing))
                         elif int(_timing)<1:
@@ -625,6 +628,7 @@ def MAIN_TELEGRAM_RESPONDER():
                     else:
                         ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🕒 ({} Min) REMAINDER KILLED OFF !".format(REMAINDER["time"]))
                         REMAINDER["time"]=None
+                        updx= GITHUB_FILE(update=True,data=json.dumps(REMAINDER),name="REMAINDER")
                 elif "/set_price_alert" in msg:
                     if len(msg.split())==5 or len(msg.split())==3:
                         paire=msg.split()[1]
