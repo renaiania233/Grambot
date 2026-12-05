@@ -191,7 +191,7 @@ def REMAINDER_BY_TIMING():
         else: 
             tm_=REMAINDER["time"]
             time.sleep(float(tm_)*60)
-            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒 TIMING REACHED FOR YOUR REMAINDER  🕒 ")
+            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒TIMING REACHED FOR YOUR REMAINDER🕒 ")
             message_id=str(ssd.json()["result"]["message_id"])
             time.sleep(5)
             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/deleteMessage?chat_id="+CHAT_ID+"&message_id={}".format(message_id))
@@ -620,7 +620,7 @@ def MAIN_TELEGRAM_RESPONDER():
                         if REMAINDER=={"time":None}:
                             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🕒 NO REMAINDER ALREADY SET ! .")
                         else:
-                            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🕒 TIMING : {} Min.".format(REMAINDER["time"]))
+                            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🕒 ACTIVE REMAINDER TIMING : {} Min.".format(REMAINDER["time"]))
 
                 elif "/stop_remainder" in msg:
 
