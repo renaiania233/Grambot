@@ -191,6 +191,7 @@ def REMAINDER_BY_TIMING():
         else: 
             tm_=REMAINDER["time"]
             time.sleep(float(tm_)*60)
+            if REMAINDER["time"]==None:return
             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒TIMING REACHED FOR YOUR REMAINDER🕒 ")
             message_id=str(ssd.json()["result"]["message_id"])
             time.sleep(5)
