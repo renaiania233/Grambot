@@ -604,6 +604,7 @@ def MAIN_TELEGRAM_RESPONDER():
                         _notice=""
                         for word in msg.split() [2:]:
                             _notice+=word 
+                            _notice+=" "
 
                         try:
                             float(_timing)
@@ -643,17 +644,18 @@ def MAIN_TELEGRAM_RESPONDER():
                         REMAINDER["Notice"]=""
                         updx= GITHUB_FILE(update=True,data=json.dumps(REMAINDER),name="REMAINDER")
                 elif "/set_price_alert" in msg:
-                    if len(msg.split())>=6 or len(msg.split())==3:
+                    if len(msg.split())>=3 :
                         paire=msg.split()[1]
                         print(paire)
                         print(msg.split())
                         price=float(msg.split()[2])
-                        if len(msg.split())>=6:
+                        if len(msg.split())>=5:
                             max_alerts=int(msg.split()[3])
                             interval=int(msg.split()[4])
                             _notice_=""
                             for word in msg.split()[5:]:
                                 _notice_+=word
+                                _notice_+= " "
                         else:
                             max_alerts=3
                             interval=60
