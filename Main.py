@@ -184,15 +184,17 @@ indexed_db={"last_message":None}
 
 ##############################################################
 PRICE_ALERTS_DB=[]
-REMAINDER={"time":None}
+REMAINDER={"time":None,"Notice":""}
 def REMAINDER_BY_TIMING():
+    detect_kill=REMAINDER["time"]
     while True:
         if REMAINDER["time"]==None:return
         else: 
             tm_=REMAINDER["time"]
             time.sleep(float(tm_)*60)
+            if detect_kill != REMAINDER["time"]:return
             if REMAINDER["time"]==None:return
-            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒TIMING REACHED FOR YOUR REMAINDER🕒 ")
+            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒TIMING REACHED FOR YOUR REMAINDER🕒 \n{}".format(REMAINDER["Notice"]))
             message_id=str(ssd.json()["result"]["message_id"])
             time.sleep(5)
             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/deleteMessage?chat_id="+CHAT_ID+"&message_id={}".format(message_id))
@@ -307,7 +309,7 @@ def PRICE_ALERT(paire,price,max_alerts=3,interval=60,data__=None,already_alrtd=0
                         if data[2]>=price or reached==True:
                                 reached=True
                                 already_alrtd+=1
-                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n- {} >= {} WAS REACHED NOW!\n-CURRENT-PRICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],already_alrtd,max_alerts))
+                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n- {} >= {} WAS REACHED NOW!\n-CURRENT-PRICE: {}\nNOTICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],data__["Notice"],already_alrtd,max_alerts))
                                 #print(ssd.text)
                                 time.sleep(interval)
                                 if updated_sync==False:
@@ -320,7 +322,7 @@ def PRICE_ALERT(paire,price,max_alerts=3,interval=60,data__=None,already_alrtd=0
                         if data[2]<=price or reached==True:
                                 reached=True
                                 already_alrtd+=1
-                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n- {} <= {} WAS REACHED NOW!\n-CURRENT-PRICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],already_alrtd,max_alerts))
+                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n- {} <= {} WAS REACHED NOW!\n-CURRENT-PRICE: {}\nNOTICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],data__["Notice"],already_alrtd,max_alerts))
                                 #print(ssd.text)
                                 time.sleep(interval)
                                 if updated_sync==False:
@@ -599,24 +601,34 @@ def MAIN_TELEGRAM_RESPONDER():
                 elif "/set_remainder" in  msg:
                     try:
                         _timing=str(msg.split()[1])
+                        
+                        try:
+                            _notice=str(msg.split()[2])
+                        except:
+                            _notice=""
+
                         try:
                             float(_timing)
                         except ValueError :
                             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n❌ INVALID TIMING FOR THE REMAINDER! \nExpected numbers but recived text !")
                             continue
                         if REMAINDER=={"time":None}:
-                            uri_=("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ REMAINDER ACTIVATED SUCCESSFULLY \n🕒 WILL BE ALERTED EACH ({}) Min .".format(_timing))
+                            uri_=("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ REMAINDER ACTIVATED SUCCESSFULLY \n🕒 WILL BE ALERTED EACH ({}) Min .\n-NOTICE : {}.".format(_timing,_notice))
                         elif int(_timing)<1:
                             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n❌ MINIMUM REQUIRED TIMER FOR REMAINDER IS (1 Min) !")
                             continue
                         else:
-                            uri_= ("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ REMAINDER UPDATED SUCCESSFULLY \n🕒 WILL BE ALERTED EACH ({}) Min .\n-PREVIOUS REMAINDER () Sec.".format(_timing))
-
+                            uri_= ("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ REMAINDER UPDATED SUCCESSFULLY \n🕒 WILL BE ALERTED EACH ({}) Min .\n-NOTICE : {}.".format(_timing,_notice))
+                        _prev_=REMAINDER["time"]
                         REMAINDER["time"]=_timing
-                        odd=threading.Thread(target=REMAINDER_BY_TIMING)
-                        odd.start()
+                        REMAINDER["Notice"]=_notice
                         ssd=REQUEST_(uri_)
                         updx= GITHUB_FILE(update=True,data=json.dumps(REMAINDER),name="REMAINDER")
+                        if _prev_ !=_timing:
+                            odd=threading.Thread(target=REMAINDER_BY_TIMING)
+                            odd.start()
+                            
+                            
                     except Exception as er:
                         if REMAINDER=={"time":None}:
                             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🕒 NO REMAINDER ALREADY SET ! .")
@@ -630,21 +642,25 @@ def MAIN_TELEGRAM_RESPONDER():
                     else:
                         ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🕒 ({} Min) REMAINDER KILLED OFF !".format(REMAINDER["time"]))
                         REMAINDER["time"]=None
+                        REMAINDER["Notice"]=""
                         updx= GITHUB_FILE(update=True,data=json.dumps(REMAINDER),name="REMAINDER")
                 elif "/set_price_alert" in msg:
-                    if len(msg.split())==5 or len(msg.split())==3:
+                    if len(msg.split())==6 or len(msg.split())==3:
                         paire=msg.split()[1]
                         print(paire)
                         print(msg.split())
                         price=float(msg.split()[2])
-                        if len(msg.split())==5:
+                        if len(msg.split())==6:
                             max_alerts=int(msg.split()[3])
                             interval=int(msg.split()[4])
+                            _notice_=int(msg.split()[5])
                         else:
                             max_alerts=3
                             interval=60
+                            _notice_=""
+
                     else:
-                        ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n❌ NO ENOUGH ARGUMENTS  !\n-COMMAND <PAIRE> <PRICE> <MAX-ALERTS(3)!> <INTERVAL(60)!>")
+                        ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n❌ NO ENOUGH ARGUMENTS  !\n-COMMAND <PAIRE> <PRICE> <MAX-ALERTS(3)!> <INTERVAL(60)!> <NOTICE(Null)!>")
                         continue
                     
                     ###################
@@ -654,11 +670,11 @@ def MAIN_TELEGRAM_RESPONDER():
 
                     if availability==True:
                         current_price_= float(strt.db[-1]["close"])
-                        ppld={"PAIRE":paire,"PRICE":price,"ACTIVE":True,"CURRENT-PRICE":float(current_price_),"MAX-ALERTS":max_alerts,"INTERVAL":interval}
+                        ppld={"PAIRE":paire,"PRICE":price,"ACTIVE":True,"CURRENT-PRICE":float(current_price_),"MAX-ALERTS":max_alerts,"INTERVAL":interval,"Notice":_notice_}
                         if ppld not in PRICE_ALERTS_DB:
                             PRICE_ALERTS_DB.append(ppld)
                             updx= GITHUB_FILE(update=True,data=json.dumps(PRICE_ALERTS_DB),name="DB_WAITLIST_ALERTS")
-                            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ALERT ADDED INTO WAITLIST:\n-PAIRE: {}\n-PRICE: {}\n-MAX-ALERTS: {}\n-INTERVAL :{}\n-SET-WHEN-PRICE: {}\n➖➖➖➖➖➖".format(paire,price,max_alerts,interval,current_price_))
+                            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n✅ALERT ADDED INTO WAITLIST:\n-PAIRE: {}\n-PRICE: {}\n-MAX-ALERTS: {}\n-INTERVAL :{}\n-SET-WHEN-PRICE: {}\n-NOTICE: {}\n➖➖➖➖➖➖".format(paire,price,max_alerts,interval,current_price_,_notice_))
                             print(current_price_)
                         else:
                             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🚫  REQUESTED ALERT WAS ALREADY LUCNHED ON THE DB ! \n  ")
