@@ -363,7 +363,7 @@ def REQUEST_(url,headers=None,payload=None,json=None):
     for i in range(0,50):
         try:
            # print(json)
-            req = requests.get(url,timeout=30,headers=headers,json=json)
+            req = requests.get(url+'&link_preview_options={"is_disabled":true}',timeout=30,headers=headers,json=json)
           #  print(req)
             if "Too Many Requests" in req.text:print("Too Many Requests");time.sleep(3);continue
             return req
@@ -1663,7 +1663,7 @@ class GET_CNDLSTICKS_CHART():
             spp = self.GET_MANUAL_PICTURE(type="CHART",signal="pic_{}".format(self.symbol),candles=self.db[len(self.db)-80:],entry_index=len(self.db[len(self.db)-80:]),entry_price=0,tp_price=0,sl_price=0,take_picture_only=True)
             print(spp)
             if spp==True: 
-                                    if generate_only==True:return
+                                    if generate_only==True:print("gen only");return
                                     
                               #      TOKEN = "8953744107:AAGT84f18dCY4Lwxnam1P_TixecJ9LHDuU8"
                                  #   CHAT_ID = "-1004324675339"
@@ -1682,6 +1682,7 @@ class GET_CNDLSTICKS_CHART():
                                                         "photo": photo
                                                     }
                                                 ).json()
+                                                print(r)
                                                 if r["ok"]==True:
 
                                                         #ALREADY_ALERTED_TRADES.append(id__)
