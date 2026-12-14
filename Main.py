@@ -2153,6 +2153,7 @@ for  alert_ in PRICE_ALERTS_DB:
 response3= GITHUB_FILE(update=False,data=None,name="REMAINDER")
 if response3["time"]!=None:
     REMAINDER["time"]=response3["time"]
+    REMAINDER["Notice"]=response3["Notice"]
     odd=threading.Thread(target=REMAINDER_BY_TIMING)
     odd.start()
 
