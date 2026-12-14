@@ -194,7 +194,7 @@ def REMAINDER_BY_TIMING():
             time.sleep(float(tm_)*60)
             if detect_kill != REMAINDER["time"]:return
             if REMAINDER["time"]==None:return
-            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒TIMING REACHED FOR YOUR REMAINDER🕒 \n{}".format(REMAINDER["Notice"]))
+            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒 Market Watch Reminder 🕒 \n{}".format(REMAINDER["Notice"]))
             message_id=str(ssd.json()["result"]["message_id"])
             time.sleep(5)
             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/deleteMessage?chat_id="+CHAT_ID+"&message_id={}".format(message_id))
