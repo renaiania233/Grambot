@@ -194,7 +194,7 @@ def REMAINDER_BY_TIMING():
             time.sleep(float(tm_)*60)
             if detect_kill != REMAINDER["time"]:return
             if REMAINDER["time"]==None:return
-            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒 Market Watch Reminder 🕒 \n{}".format(REMAINDER["Notice"]))
+            ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=🕒 ➖ Market Watch Reminder ➖ 🕒 \n{}".format(REMAINDER["Notice"]))
             message_id=str(ssd.json()["result"]["message_id"])
             time.sleep(5)
             ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/deleteMessage?chat_id="+CHAT_ID+"&message_id={}".format(message_id))
@@ -601,11 +601,9 @@ def MAIN_TELEGRAM_RESPONDER():
                 elif "/set_remainder" in  msg:
                     try:
                         _timing=str(msg.split()[1])
-                        
-                        try:
-                            _notice=str(msg.split()[2])
-                        except:
-                            _notice=""
+                        _notice=""
+                        for word in msg.split() [2:]:
+                            _notice+=word 
 
                         try:
                             float(_timing)
@@ -645,15 +643,17 @@ def MAIN_TELEGRAM_RESPONDER():
                         REMAINDER["Notice"]=""
                         updx= GITHUB_FILE(update=True,data=json.dumps(REMAINDER),name="REMAINDER")
                 elif "/set_price_alert" in msg:
-                    if len(msg.split())==6 or len(msg.split())==3:
+                    if len(msg.split())>=6 or len(msg.split())==3:
                         paire=msg.split()[1]
                         print(paire)
                         print(msg.split())
                         price=float(msg.split()[2])
-                        if len(msg.split())==6:
+                        if len(msg.split())>=6:
                             max_alerts=int(msg.split()[3])
                             interval=int(msg.split()[4])
-                            _notice_=int(msg.split()[5])
+                            _notice_=""
+                            for word in msg.split()[5:]:
+                                _notice_+=word
                         else:
                             max_alerts=3
                             interval=60
@@ -1614,9 +1614,10 @@ class GET_CNDLSTICKS_CHART():
       ssxx = self.PREPARE_REQUEST()
       while True:
        try:
-        while pause ==True:
-            time.sleep(5)
-            continue
+        if pic==False:
+            while pause ==True:
+                time.sleep(5)
+                continue
         #self.db=[]
         print("running iteration ....")
         
@@ -1661,9 +1662,9 @@ class GET_CNDLSTICKS_CHART():
         if pic ==True:
             print("lets execute ")
             spp = self.GET_MANUAL_PICTURE(type="CHART",signal="pic_{}".format(self.symbol),candles=self.db[len(self.db)-80:],entry_index=len(self.db[len(self.db)-80:]),entry_price=0,tp_price=0,sl_price=0,take_picture_only=True)
-            print(spp)
+          #  print(spp)
             if spp==True: 
-                                    if generate_only==True:print("gen only");return
+                                    if generate_only==True:return
                                     
                               #      TOKEN = "8953744107:AAGT84f18dCY4Lwxnam1P_TixecJ9LHDuU8"
                                  #   CHAT_ID = "-1004324675339"
@@ -1682,7 +1683,7 @@ class GET_CNDLSTICKS_CHART():
                                                         "photo": photo
                                                     }
                                                 ).json()
-                                                print(r)
+                                                
                                                 if r["ok"]==True:
 
                                                         #ALREADY_ALERTED_TRADES.append(id__)
