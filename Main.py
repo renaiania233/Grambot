@@ -309,7 +309,7 @@ def PRICE_ALERT(paire,price,max_alerts=3,interval=60,data__=None,already_alrtd=0
                         if data[2]>=price or reached==True:
                                 reached=True
                                 already_alrtd+=1
-                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n- {} >= {} REACHED ❗\n➖CURRENT-PRICE: {}\n➖NOTICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],data__["Notice"],already_alrtd,max_alerts))
+                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n➖ {} >= {} REACHED ❗\n➖CURRENT-PRICE: {}\n➖NOTICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],data__["Notice"],already_alrtd,max_alerts))
                                 #print(ssd.text)
                                 time.sleep(interval)
                                 if updated_sync==False:
@@ -322,7 +322,7 @@ def PRICE_ALERT(paire,price,max_alerts=3,interval=60,data__=None,already_alrtd=0
                         if data[2]<=price or reached==True:
                                 reached=True
                                 already_alrtd+=1
-                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n- {} <= {} REACHED ❗\n➖CURRENT-PRICE: {}\n➖NOTICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],data__["Notice"],already_alrtd,max_alerts))
+                                ssd= REQUEST_("https://api.telegram.org/bot"+TOKEN_+"/sendMessage?chat_id="+CHAT_ID+"&parse_mode=Markdown&text=[········🔥MARKETS_TRACKER_BOT🔥········](https://t.me/MARKETS_SIGNALS) \n🔔➖➖➖PRICE-ALERT➖➖➖🔔\n\n➖ {} <= {} REACHED ❗\n➖CURRENT-PRICE: {}\n➖NOTICE: {}\n\n➖➖➖ALERT({}/{})➖➖➖".format(paire,price,data[2],data__["Notice"],already_alrtd,max_alerts))
                                 #print(ssd.text)
                                 time.sleep(interval)
                                 if updated_sync==False:
